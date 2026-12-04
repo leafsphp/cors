@@ -43,6 +43,12 @@ class Cors
             } else {
                 http_response_code(static::$config['optionsSuccessStatus']);
                 Headers::set('Content-Length', '0');
+
+                // a worker has to outlive the preflight request
+                if (method_exists('Leaf\Http\Halt', 'now')) {
+                    Halt::now();
+                }
+
                 exit(0);
             }
         }
